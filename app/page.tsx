@@ -86,6 +86,19 @@ export default function BurnRate() {
   const [showAddMenu, setShowAddMenu] = useState(false);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const startTimeRef = useRef<number>(0);
+  const addMenuRef = useRef<HTMLDivElement>(null);
+
+  // Close dropdown on outside click
+  useEffect(() => {
+    if (!showAddMenu) return;
+    const handler = (e: MouseEvent) => {
+      if (addMenuRef.current && !addMenuRef.current.contains(e.target as Node)) {
+        setShowAddMenu(false);
+      }
+    };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, [showAddMenu]);
 
   // Cost per second in cents
   const costPerSecondCents = attendees.reduce((sum, a) => sum + (a.hourly * 100) / 3600, 0);
@@ -281,7 +294,7 @@ export default function BurnRate() {
             </div>
 
             {/* Add attendee */}
-            <div className="relative">
+            <div className="relative" ref={addMenuRef}>
               <button
                 onClick={() => setShowAddMenu(!showAddMenu)}
                 className="w-full py-3 border-2 border-dashed border-white/10 rounded-xl text-sm text-gray-500 hover:text-white hover:border-white/20 transition-all"
