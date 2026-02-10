@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://burnrate-app.vercel.app"),
+  metadataBase: new URL("https://burnrate-seven.vercel.app"),
   title: "BurnRate — How Much Is This Meeting Costing?",
   description: "Watch the money tick away in real-time. Add attendees, start the timer, get a receipt. This meeting could've been an email.",
   keywords: ["meeting cost calculator", "meeting timer", "meeting productivity", "meeting ROI"],
   openGraph: {
     title: "BurnRate — This Meeting Could've Been an Email",
     description: "Watch the money tick away in real-time. Add attendees, start the timer, share the receipt.",
-    url: "https://burnrate-app.vercel.app",
+    url: "https://burnrate-seven.vercel.app",
     siteName: "BurnRate",
     type: "website",
     images: [{ url: "/api/og", width: 1200, height: 630 }],
