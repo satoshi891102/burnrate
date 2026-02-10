@@ -207,7 +207,7 @@ export default function BurnRate() {
                     <span className="text-sm text-gray-500 font-mono">${a.hourly}/hr</span>
                     <button
                       onClick={() => removeAttendee(a.id)}
-                      className="text-gray-600 hover:text-red-400 transition-colors opacity-0 group-hover:opacity-100"
+                      className="text-gray-600 hover:text-red-400 transition-colors sm:opacity-0 sm:group-hover:opacity-100"
                     >
                       ×
                     </button>
@@ -301,11 +301,12 @@ export default function BurnRate() {
                               value={customHourly}
                               onChange={(e) => setCustomHourly(e.target.value)}
                               placeholder="Custom $/hr"
+                              min="1"
                               className="flex-1 px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-sm text-white placeholder-gray-600 focus:outline-none focus:border-orange-500/50"
                               autoFocus={false}
                             />
                             <button
-                              onClick={() => customHourly && addAttendee(role, parseFloat(customHourly))}
+                              onClick={() => customHourly && parseFloat(customHourly) > 0 && addAttendee(role, parseFloat(customHourly))}
                               className="px-4 py-2 bg-orange-500 text-black rounded-lg text-sm font-semibold hover:bg-orange-400 transition-colors"
                             >
                               Add
@@ -515,7 +516,8 @@ export default function BurnRate() {
                 <div className="mt-6 p-4 bg-gray-50 rounded-xl text-center">
                   <p className="text-xs text-gray-500 mb-1">This meeting cost the equivalent of</p>
                   <p className="font-bold text-lg">
-                    {totalCents < 1000 ? `${Math.round(totalCents / 600)} coffees ☕` :
+                    {totalCents < 600 ? "not even a coffee ☕" :
+                     totalCents < 1000 ? `${Math.round(totalCents / 600)} coffees ☕` :
                      totalCents < 5000 ? `${Math.round(totalCents / 1500)} movie tickets 🎬` :
                      totalCents < 20000 ? `${Math.round(totalCents / 2000)} pizzas 🍕` :
                      totalCents < 100000 ? `${Math.round(totalCents / 7000)} video games 🎮` :
