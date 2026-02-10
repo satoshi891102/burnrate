@@ -215,9 +215,67 @@ export default function BurnRate() {
                 </div>
               ))}
               {attendees.length === 0 && (
-                <div className="text-center py-12 text-gray-600">
+                <div className="text-center py-8 text-gray-600">
                   <div className="text-4xl mb-3">👥</div>
-                  <p className="text-sm">Add attendees to calculate the burn rate</p>
+                  <p className="text-sm mb-6">Add attendees to calculate the burn rate</p>
+
+                  {/* Quick presets */}
+                  <div className="text-left">
+                    <p className="text-xs uppercase tracking-wider text-gray-600 mb-3 text-center">Quick start — common meetings</p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      {[
+                        { name: "Daily Standup", attendees: [
+                          { title: "Engineering Manager", hourly: 90, color: "#F59E0B" },
+                          { title: "Senior Dev", hourly: 72, color: "#10B981" },
+                          { title: "Senior Dev", hourly: 72, color: "#10B981" },
+                          { title: "Junior Dev", hourly: 38, color: "#34D399" },
+                          { title: "Junior Dev", hourly: 38, color: "#34D399" },
+                        ]},
+                        { name: "Sprint Planning", attendees: [
+                          { title: "Product Manager", hourly: 65, color: "#3B82F6" },
+                          { title: "Engineering Manager", hourly: 90, color: "#F59E0B" },
+                          { title: "Senior Dev", hourly: 72, color: "#10B981" },
+                          { title: "Senior Dev", hourly: 72, color: "#10B981" },
+                          { title: "Designer", hourly: 55, color: "#8B5CF6" },
+                          { title: "Junior Dev", hourly: 38, color: "#34D399" },
+                        ]},
+                        { name: "All-Hands (20 ppl)", attendees: [
+                          { title: "C-Suite", hourly: 200, color: "#DC2626" },
+                          { title: "VP", hourly: 145, color: "#EF4444" },
+                          { title: "Director", hourly: 110, color: "#EC4899" },
+                          { title: "Director", hourly: 110, color: "#EC4899" },
+                          ...Array(6).fill({ title: "Senior Dev", hourly: 72, color: "#10B981" }),
+                          ...Array(5).fill({ title: "Junior Dev", hourly: 38, color: "#34D399" }),
+                          ...Array(3).fill({ title: "Designer", hourly: 55, color: "#8B5CF6" }),
+                          ...Array(2).fill({ title: "Product Manager", hourly: 65, color: "#3B82F6" }),
+                        ]},
+                        { name: "1:1 with Manager", attendees: [
+                          { title: "Engineering Manager", hourly: 90, color: "#F59E0B" },
+                          { title: "Senior Dev", hourly: 72, color: "#10B981" },
+                        ]},
+                      ].map((preset) => {
+                        const totalHourly = preset.attendees.reduce((s, a) => s + a.hourly, 0);
+                        return (
+                          <button
+                            key={preset.name}
+                            onClick={() => {
+                              setMeetingName(preset.name);
+                              setAttendees(preset.attendees.map(a => ({ ...a, id: Math.random().toString(36).slice(2) })));
+                            }}
+                            className="flex items-center justify-between px-4 py-3 rounded-xl bg-white/5 border border-white/5 hover:border-orange-500/30 transition-all text-left group"
+                          >
+                            <div>
+                              <div className="text-sm font-medium text-gray-300 group-hover:text-white transition-colors">{preset.name}</div>
+                              <div className="text-xs text-gray-600">{preset.attendees.length} people</div>
+                            </div>
+                            <div className="text-xs text-orange-400/60 font-mono group-hover:text-orange-400 transition-colors">
+                              ${Math.round(totalHourly / 60)}/min
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
                 </div>
               )}
             </div>
