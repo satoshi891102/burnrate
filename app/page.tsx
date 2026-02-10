@@ -557,13 +557,38 @@ export default function BurnRate() {
         </div>
       )}
 
-      {/* Footer (setup only) */}
-      {phase === "setup" && (
-        <footer className="text-center py-4 text-xs text-gray-600">
-          Built with 🔥 by{" "}
-          <a href="https://x.com/memecat671" className="text-gray-500 hover:text-white transition-colors">
-            Basirah
-          </a>
+      {/* Footer */}
+      {(phase === "setup" || phase === "receipt") && (
+        <footer className="border-t border-white/5 mt-8">
+          <div className="max-w-2xl mx-auto px-6 py-8">
+            <p className="text-xs text-gray-600 uppercase tracking-wider mb-3 text-center">More free tools</p>
+            <div className="grid grid-cols-2 gap-3">
+              <a
+                href="https://lifeinweeks-azure.vercel.app"
+                className="p-4 rounded-xl bg-white/5 border border-white/5 hover:border-white/20 transition-all group"
+                target="_blank"
+              >
+                <div className="text-lg mb-1">📅</div>
+                <div className="text-sm font-medium text-gray-300 group-hover:text-white transition-colors">Life in Weeks</div>
+                <div className="text-xs text-gray-600">Your life as ~4,000 boxes</div>
+              </a>
+              <a
+                href="https://haggle-kappa.vercel.app/check"
+                className="p-4 rounded-xl bg-white/5 border border-white/5 hover:border-white/20 transition-all group"
+                target="_blank"
+              >
+                <div className="text-lg mb-1">💸</div>
+                <div className="text-sm font-medium text-gray-300 group-hover:text-white transition-colors">Am I Overpaying?</div>
+                <div className="text-xs text-gray-600">Check your bills in 10 seconds</div>
+              </a>
+            </div>
+            <p className="text-center text-xs text-gray-600 mt-6">
+              Built with 🔥 by{" "}
+              <a href="https://x.com/memecat671" className="text-gray-500 hover:text-white transition-colors">
+                Basirah
+              </a>
+            </p>
+          </div>
         </footer>
       )}
 
